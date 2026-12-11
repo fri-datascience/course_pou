@@ -1,0 +1,58 @@
+```{exercise}
+Let $([0,1], \mathcal{B}_{[0,1]}, \lambda)$ be the probability space on $[0,1]$ with the Borel $\sigma$-algebra and the Lebesgue measure $\lambda$.
+Let $X:[0,1] \rightarrow \mathbb{R}$ be the random variable $X(\omega) = \omega$.
+For $n \geq 1$, let $E_n = \{\frac{0}{n}, \frac{1}{n}, \dots, \frac{n}{n}\}$ and define
+\begin{align}
+  X_n(\omega) = \begin{cases}
+    \omega^3, & \omega \in E_n, \\
+    \omega, & \text{otherwise.}
+  \end{cases}
+\end{align}
+
+Show that $X_n \xrightarrow{\text{a.s.}} X$.
+
+Remark: $X \sim \mathrm{Uniform}(0,1)$, i.e., the law $P_X$ of $X$ is the $\mathrm{Uniform}(0,1)$ probability measure on $(\mathbb{R}, \mathcal{B}_\mathbb{R})$. This remark is not necessary to solve the exercise.
+```
+<div class="fold">
+```{solution, echo = togs}
+By the definition of almost sure convergence, we need to show that $\lambda(C) = 1$, where
+\begin{align}
+  C = \{\omega : X_n(\omega) \to X(\omega)\}
+\end{align}
+is the set of outcomes $\omega$ at which the sequence of numbers $X_1(\omega), X_2(\omega), \dots$ converges to the number $X(\omega) = \omega$. It suffices to find a *good* set $G \subseteq C$ with $\lambda(G) = 1$.
+
+Our strategy:
+
+1. Identify a *bad* set $B$. $B$ contains every $\omega$ at which convergence *might* fail.
+2. Let $G = [0,1] \setminus B$ be the good set and show that $X_n(\omega) \to X(\omega)$ for every $\omega$ in $G$.
+3. Show that $\lambda(B) = 0$. Then $\lambda(G) = 1$, and we need not check what happens inside $B$.
+
+Consider some sets $E_n$: $E_1 = \{0, 1\}$, $E_2 = \{0, \frac{1}{2}, 1\}$, $E_3 = \{0, \frac{1}{3}, \frac{2}{3}, 1\}$, $E_4 = \{0, \frac{1}{4}, \frac{2}{4}, \frac{3}{4}, 1\}$.
+Notice that each set $E_n$ contains only rational numbers.
+
+Let's pick a rational number, e.g., $\omega = \frac{1}{2}$. Is it true that $X_n(\frac{1}{2}) \rightarrow X(\frac{1}{2})$? The point $\frac{1}{2}$ lies in $E_n$ exactly when $n$ is even, so the sequence $X_1(\frac{1}{2}), X_2(\frac{1}{2}), X_3(\frac{1}{2}), \dots$ is
+\begin{align}
+  \tfrac{1}{2}, \tfrac{1}{8}, \tfrac{1}{2}, \tfrac{1}{8}, \dots,
+\end{align}
+which does not converge. What about $\frac{3}{4}$? It lies in $E_n$ exactly when $4$ divides $n$, so $X_n(\frac{3}{4})$ equals $(\frac{3}{4})^3$ infinitely often and $\frac{3}{4}$ infinitely often. Again, the sequence does not converge. So convergence fails for at least *some* rational points $\omega$ (but not necessarily all of them).
+
+Let $B = [0, 1] \cap \mathbb{Q}$ be the potentially problematic set. Since every $E_n$ consists of rational numbers, $E_n \subseteq B$ for every $n$.
+Does $B$ include all potentially problematic $\omega$? The only other $\omega$ are irrational, and those do not belong to $E_n$ for any $n$. So for $\omega \in G = [0,1] \setminus B$ they follow the second case, $X_n(\omega) = \omega$, for every $n$.
+In this case, convergence is clear:
+\begin{align}
+  \lim_{n\rightarrow \infty} X_n(\omega) = \lim_{n\rightarrow \infty} \omega = \omega = X(\omega).
+\end{align}
+Therefore $G \subseteq C$, and $B$ contains all problematic $\omega$ (and also some that actually converge, such as $0$ and $1$, where $\omega^3 = \omega$).
+
+What is the measure of $B$? It is countable, say $B = \{q_1, q_2, \dots\}$, and every singleton has Lebesgue measure $0$, so by countable additivity
+\begin{align}
+  \lambda(B) = \sum_{k=1}^\infty \lambda(\{q_k\}) = 0.
+\end{align}
+Inside $B$ there are $\omega$ for which $X_n$ does not converge, as well as some for which it does. But since $\lambda(B) = 0$, we do not care what is inside. All that matters is that every $\omega$ in its complement $G$ converges, and that the measure of this complement is
+\begin{align}
+  \lambda(G) = 1 - \lambda(B) = 1.
+\end{align}
+
+We have thus shown that $G \subseteq C$ with $\lambda(G) = 1$, so $1 \geq \lambda(C) \geq \lambda(G) = 1$. Convergence happens except on a set of measure $0$, hence $X_n \xrightarrow{\text{a.s.}} X$.
+```
+</div>
