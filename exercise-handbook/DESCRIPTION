@@ -10,7 +10,6 @@ Imports:
     bookdown,
     boot,
     dplyr,
-    ggforce,
     ggfortify,
     ggplot2,
     gridExtra,
@@ -21,5 +20,4 @@ Imports:
     numDeriv,
     reshape2,
     Rmisc,
-    shiny,
     tidyr

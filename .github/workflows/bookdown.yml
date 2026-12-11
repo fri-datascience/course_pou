@@ -22,6 +22,7 @@ permissions:
   pages: write
   id-token: write
   packages: read    # pull the CI image from GHCR
+  actions: read     # list this run's artifacts (wait steps in deploy)
 
 # Deploys share one queue; each PR gets its own group, and a new push to the PR
 # cancels its previous build.
@@ -130,6 +131,22 @@ jobs:
             echo "::warning::No release with site.zip found; root will redirect to /dev/ until the first release is published."
             printf '<!doctype html><meta http-equiv="refresh" content="0; url=dev/">\n' > _site/index.html
           fi
+      # The artifacts API is eventually consistent: an artifact uploaded seconds ago
+      # can be missing from the run's listing, which makes the next action fail.
+      # Each wait step polls until the artifact is listed (up to 3 minutes).
+      - name: Wait for dev-site artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: dev-site
+        run: &wait-for-artifact |
+          for i in $(seq 1 36); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?name=$NAME" --jq '.total_count' || echo 0)
+            if [ "$n" != "0" ]; then echo "Artifact $NAME is listed."; exit 0; fi
+            echo "Artifact $NAME not listed yet (attempt $i), retrying in 5s..."
+            sleep 5
+          done
+          echo "::error::Artifact $NAME was not listed after 3 minutes."
+          exit 1
       - uses: actions/download-artifact@v8
         with:
           name: dev-site
@@ -141,6 +158,11 @@ jobs:
           include-hidden-files: true
           # Unique per attempt, so "Re-run failed jobs" doesn't find two artifacts.
           name: github-pages-${{ github.run_attempt }}
+      - name: Wait for Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: github-pages-${{ github.run_attempt }}
+        run: *wait-for-artifact
       - id: deployment
         uses: actions/deploy-pages@v5
         with:
