@@ -11,7 +11,7 @@ For $n \geq 1$, let $E_n = \{\frac{0}{n}, \frac{1}{n}, \dots, \frac{n}{n}\}$ and
 
 Show that $X_n \xrightarrow{\text{a.s.}} X$.
 
-Note: $X \sim \mathrm{Uniform}(0,1)$, i.e., the law $P_X$ of $X$ is the $\mathrm{Uniform}(0,1)$ probability measure on $(\mathbb{R}, \mathcal{B}_\mathbb{R})$.
+Remark: $X \sim \mathrm{Uniform}(0,1)$, i.e., the law $P_X$ of $X$ is the $\mathrm{Uniform}(0,1)$ probability measure on $(\mathbb{R}, \mathcal{B}_\mathbb{R})$. This remark is not necessary to solve the exercise.
 ```
 <div class="fold">
 ```{solution, echo = togs}
