@@ -163,7 +163,46 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NAME: github-pages-${{ github.run_attempt }}
         run: *wait-for-artifact
+      # Does what actions/deploy-pages does, but with a build version unique to
+      # this run. deploy-pages always uses the commit SHA, and Pages ignores a
+      # second deployment of a SHA it has already deployed: publishing a release
+      # tagged on the master commit that was just deployed changed nothing.
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/github-script@v9
+        env:
+          ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+          BUILD_VERSION: ${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
         with:
-          artifact_name: github-pages-${{ github.run_attempt }}
+          script: |
+            const { owner, repo } = context.repo;
+            const name = process.env.ARTIFACT_NAME;
+            const version = process.env.BUILD_VERSION;
+            const { data: { artifacts } } = await github.rest.actions.listWorkflowRunArtifacts(
+              { owner, repo, run_id: context.runId, name });
+            if (artifacts.length !== 1) {
+              core.setFailed(`Expected 1 artifact named ${name}, found ${artifacts.length}.`);
+              return;
+            }
+            const { data: dep } = await github.request('POST /repos/{owner}/{repo}/pages/deployments', {
+              owner, repo,
+              artifact_id: artifacts[0].id,
+              pages_build_version: version,
+              oidc_token: await core.getIDToken(),
+            });
+            const id = dep.id || dep.status_url.split('/').pop();
+            core.info(`Created Pages deployment ${id} for build version ${version}`);
+            core.setOutput('page_url', dep.page_url || '');
+            const failed = ['deployment_failed', 'deployment_content_failed',
+                            'deployment_cancelled', 'deployment_lost', 'deployment_perms_error'];
+            for (let i = 0; i < 120; i++) {   // up to 10 minutes, like deploy-pages
+              await new Promise(r => setTimeout(r, 5000));
+              const { data: s } = await github.request(
+                'GET /repos/{owner}/{repo}/pages/deployments/{id}', { owner, repo, id });
+              core.info(`Status: ${s.status}`);
+              if (s.status === 'succeed') return;
+              if (failed.includes(s.status)) {
+                core.setFailed(`Pages deployment ended with status ${s.status}.`);
+                return;
+              }
+            }
+            core.setFailed('Pages deployment did not finish within 10 minutes.');
