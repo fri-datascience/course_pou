@@ -1,0 +1,23 @@
+Package: placeholder
+Type: Book
+Title: Principles of Uncertainty
+Version: 0.0.1
+Description: R packages needed to build the book. renv reads this list
+    (explicit snapshot type) and pins exact versions in renv.lock, which is
+    what local installs (renv::restore()) and the CI image use.
+Imports:
+    ade4,
+    bookdown,
+    boot,
+    dplyr,
+    ggfortify,
+    ggplot2,
+    gridExtra,
+    knitr,
+    MASS,
+    mixtools,
+    mvtnorm,
+    numDeriv,
+    reshape2,
+    Rmisc,
+    tidyr

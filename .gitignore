@@ -1,23 +1,25 @@
+# R / RStudio
 .Rproj.user
 .Rhistory
-.RData
-_bookdown_files
-.DS_Store
-*.rds
 .Rapp.history
-my_ignore/
-.vscode
+.RData
+*.rds
+
+# Build output and caches
+docs/
+_out/
+_preview/
+_preview_bookdown.yml
+_bookdown_files
+bookdown-pou_files/
 libs/
-run.py
+exercise-handbook/bookdown-pou_files/*
+exercise-handbook/renv/library/
 
-*.toc
+# Editors and OS
+.vscode
+.DS_Store
 
-wwu_book/PoU.synctex.gz
-
-wwu_book/PoU.log
-
-wwu_book/PoU.blg
-
-wwu_book/PoU.bbl
-
-wwu_book/PoU.aux
+# Local files
+my_ignore/
+CLAUDE.md
