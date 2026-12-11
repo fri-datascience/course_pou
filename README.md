@@ -25,7 +25,11 @@ Then build (from the repository root or any other directory):
 ```sh
 Rscript exercise-handbook/build.R        # latest version, written to exercise-handbook/docs/
 Rscript exercise-handbook/build.R dev    # dev version (with banner)
+Rscript exercise-handbook/build.R dev --chapter=11      # only chapter 11, written to exercise-handbook/_preview/
+Rscript exercise-handbook/build.R dev --chapter=11,13   # several chapters, by number or part of the file name
 ```
+
+A chapter preview numbers its chapters from 1, and its links to other chapters do not work. Do a full build before checking the whole site.
 
 Open `exercise-handbook/docs/index.html` to view the result. In RStudio, open `bookdown_pou.Rproj` and use *Build Book*.
 

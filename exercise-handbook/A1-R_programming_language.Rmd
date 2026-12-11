@@ -18,7 +18,7 @@ R is one of the main two languages used for statistics and machine learning (the
 
 **Cons**
 
-* **Slow.** Programs run slower than in other programming languages, however this can be somewhat ammended by effective coding or integration with other languages.
+* **Slow.** Programs run slower than in other programming languages, however this can be somewhat amended by effective coding or integration with other languages.
 * **Memory intensive.** This can become a problem with large data sets, as they need to be stored in the memory, along with all the information the models produce.
 * Some packages are not as good as they should be, or have poor documentation.
 * Object oriented programming in R can be very confusing and complex.

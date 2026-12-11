@@ -8,6 +8,8 @@
 # Build output and caches
 docs/
 _out/
+_preview/
+_preview_bookdown.yml
 _bookdown_files
 bookdown-pou_files/
 libs/
