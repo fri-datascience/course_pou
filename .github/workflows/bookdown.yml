@@ -118,7 +118,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-release.outputs.page_url }}
     steps:
       - name: Fetch latest release site
         env:
@@ -163,34 +163,48 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NAME: github-pages-${{ github.run_attempt }}
         run: *wait-for-artifact
-      # Does what actions/deploy-pages does, but with a build version unique to
-      # this run. deploy-pages always uses the commit SHA, and Pages ignores a
-      # second deployment of a SHA it has already deployed: publishing a release
-      # tagged on the master commit that was just deployed changed nothing.
+      # Pages keys deployments by commit SHA (pages_build_version, which must be
+      # a commit of this repository) and ignores a second deployment of a SHA it
+      # has already deployed. A release is tagged on the master commit that the
+      # push run just deployed, so actions/deploy-pages (which always uses
+      # GITHUB_SHA) would change nothing. Pushes use deploy-pages; releases
+      # deploy under a new commit: a copy of the tagged commit that no branch
+      # points to.
       - id: deployment
+        if: github.event_name != 'release'
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - id: deployment-release
+        if: github.event_name == 'release'
         uses: actions/github-script@v9
         env:
           ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
-          BUILD_VERSION: ${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         with:
           script: |
             const { owner, repo } = context.repo;
             const name = process.env.ARTIFACT_NAME;
-            const version = process.env.BUILD_VERSION;
             const { data: { artifacts } } = await github.rest.actions.listWorkflowRunArtifacts(
               { owner, repo, run_id: context.runId, name });
             if (artifacts.length !== 1) {
               core.setFailed(`Expected 1 artifact named ${name}, found ${artifacts.length}.`);
               return;
             }
+            const { data: base } = await github.rest.git.getCommit(
+              { owner, repo, commit_sha: context.sha });
+            const { data: copy } = await github.rest.git.createCommit({
+              owner, repo, tree: base.tree.sha, parents: [context.sha],
+              message: `Pages deployment of release ${process.env.RELEASE_TAG} (run ${context.runId})`,
+            });
             const { data: dep } = await github.request('POST /repos/{owner}/{repo}/pages/deployments', {
               owner, repo,
               artifact_id: artifacts[0].id,
-              pages_build_version: version,
+              pages_build_version: copy.sha,
               oidc_token: await core.getIDToken(),
             });
             const id = dep.id || dep.status_url.split('/').pop();
-            core.info(`Created Pages deployment ${id} for build version ${version}`);
+            core.info(`Created Pages deployment ${id} for ${copy.sha} (copy of ${context.sha})`);
             core.setOutput('page_url', dep.page_url || '');
             const failed = ['deployment_failed', 'deployment_content_failed',
                             'deployment_cancelled', 'deployment_lost', 'deployment_perms_error'];
