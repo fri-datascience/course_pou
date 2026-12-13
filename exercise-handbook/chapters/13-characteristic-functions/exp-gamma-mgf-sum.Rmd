@@ -5,6 +5,7 @@ b. Derive the MGF of $X \sim \text{Gamma}(\alpha, \beta)$. For which $t$ does it
 
 c. Let $X_1, \dots, X_n$ be i.i.d. $\text{Exp}(\lambda)$. Using MGFs, prove that $S_n = X_1 + \dots + X_n \sim \text{Gamma}(n, \lambda)$.
 
+d. Using the relationship $\varphi_X(t) = M_X(it)$ (valid whenever $M_X$ exists in a neighborhood of $0$), write down the CHFs of $\text{Exp}(\lambda)$ and $\text{Gamma}(\alpha, \beta)$. Unlike the MGFs in parts a and b, for which $t \in \mathbb{R}$ do these CHFs exist, and why?
 ```
 
 <div class="fold">
@@ -34,5 +35,11 @@ c. By independence, the MGF of a sum is the product of the MGFs:
 \end{equation}
 This is the MGF of $\text{Gamma}(n, \lambda)$ from b. Both MGFs exist on the interval $(-\infty, \lambda)$, which contains a neighbourhood of 0, so by the uniqueness theorem for MGFs, $S_n \sim \text{Gamma}(n, \lambda)$.
 
+d. Replacing $t$ with $it$ in parts a and b gives:
+\begin{equation}
+  \varphi_{\text{Exp}}(t) = \frac{\lambda}{\lambda - it}, \qquad \varphi_{\text{Gamma}}(t) = \left(\frac{\beta}{\beta - it}\right)^\alpha.
+\end{equation}
+MGFs require $t < \lambda$ and $t < \beta$ so that $e^{tx}$ does not grow faster than the density decays.
+However, both CHFs exist for **all** $t \in \mathbb{R}$. Because $\left\vert{}e^{itx}\right\vert{} = \sqrt{\cos^2(tx) + \sin^2(tx)} = 1$ is bounded for every real $t$, the defining integral $\mathbb{E}[e^{itX}]$ always converges without restricting $t$.
 ```
 </div>

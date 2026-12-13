@@ -1,0 +1,24 @@
+```{exercise, label = "chf-normal"}
+Derive the characteristic function (CHF) of $Z \sim \mathcal{N}(0, 1)$, which has density $\phi(z) = \frac{1}{\sqrt{2\pi}} e^{-z^2/2}$.
+```
+
+<div class="fold">
+```{solution, echo = togs}
+By definition, for any $t \in \mathbb{R}$,
+\begin{equation}
+  \varphi_Z(t) = \mathbb{E}\left[e^{itZ}\right] = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} e^{itz - z^2/2}\,dz.
+\end{equation}
+Completing the square in the exponent (using $i^2 = -1$, so $-(it)^2 = t^2$):
+\begin{equation}
+  itz - \frac{z^2}{2} = -\frac{1}{2}\left(z^2 - 2itz\right) = -\frac{1}{2}\left[(z - it)^2 - (it)^2\right] = -\frac{1}{2}(z - it)^2 - \frac{t^2}{2}.
+\end{equation}
+Factoring out $e^{-t^2/2}$ gives
+\begin{equation}
+  \varphi_Z(t) = e^{-t^2/2} \cdot \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} e^{-(z - it)^2/2}\,dz.
+\end{equation}
+Since the Gaussian integral over $(-\infty, \infty)$ equals $\sqrt{2\pi}$ even when shifted by the constant $it$, the integral factor equals $1$, yielding
+\begin{equation}
+  \varphi_Z(t) = e^{-t^2/2}, \quad t \in \mathbb{R}.
+\end{equation}
+```
+</div>

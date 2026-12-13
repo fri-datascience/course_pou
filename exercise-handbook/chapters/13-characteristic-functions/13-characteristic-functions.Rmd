@@ -1,0 +1,35 @@
+# Characteristic functions {#chf}
+
+This chapter deals with practical applications of characteristic functions (CHFs).
+
+The students are expected to acquire the following knowledge:
+
+**Theoretical**
+
+- Identifying distributions of sums of independent random variables.
+- Distributions of random sums (compound distributions).
+- Chernoff bounds and their comparison to Chebyshev's inequality.
+- Large deviations, the rate function, and exponential tilting.
+- Ruin probabilities in the Cramér-Lundberg model.
+- Exponential utility and the entropic risk measure.
+
+## Deriving characteristic functions
+
+```{r, child = "chapters/13-characteristic-functions/bernoulli-chf.Rmd"}
+```
+
+```{r, child = "chapters/13-characteristic-functions/poisson-chf.Rmd"}
+```
+
+```{r, child = "chapters/13-characteristic-functions/uniform-chf.Rmd"}
+```
+
+## Sums of independent random variables
+
+```{r, child = "chapters/13-characteristic-functions/exp-gamma-mgf-sum.Rmd"}
+```
+
+## Building blocks for limit theorems
+
+```{r, child = "chapters/13-characteristic-functions/chf-normal-clt.Rmd"}
+```

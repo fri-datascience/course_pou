@@ -1,0 +1,12 @@
+```{exercise, label = "chf-bernoulli"}
+Derive the CHF of $X \sim \mathrm{Bernoulli}(p).$
+```
+
+<div class="fold">
+```{solution, echo = togs}
+Use the formula for the expectation of a function:
+\begin{align}
+    \varphi_X(t) = \mathbb{E}[e^{itX}] = p e^{it\cdot 1} + (1-p) e^{it \cdot 0} = 1 - p + pe^{it}.
+\end{align}
+```
+</div>

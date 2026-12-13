@@ -1,0 +1,22 @@
+```{exercise, label = "chf-poisson"}
+Derive the CHF of $X \sim \mathrm{Poisson}(\lambda).$
+```
+
+<div class="fold">
+```{solution, echo = togs}
+Use the definition of a CHF, the expectation, and plug in the Poisson PMF:
+\begin{align}
+    \varphi_X(t) = \mathbb{E}\left[e^{itX}\right] = \sum_{k=0}^\infty P_X(k)e^{itk} = \sum_{k=0}^\infty \frac{\lambda^k e^{-\lambda}}{k!}e^{itk} = e^{-\lambda}\sum_{k=0}^\infty \frac{\lambda^k e^{itk}}{k!}.
+\end{align}
+
+Introduce a new variable $z = \lambda e^{it}$, which yields:
+\begin{align}
+    e^{-\lambda}\sum_{k=0}^\infty \frac{\lambda^k e^{itk}}{k!} = e^{-\lambda}\sum_{k=0}^\infty \frac{z^k}{k!}
+\end{align}
+
+Since $z$ is a complex number ($z \in \mathbb{C}$), the series is the Taylor series for $e^z$. Hence:
+\begin{align}
+    e^{-\lambda}\sum_{k=0}^\infty \frac{z^k}{k!} = e^{-\lambda}e^{\lambda e^{it}} = \exp(\lambda(e^{it} - 1)) = \varphi_X(t).
+\end{align}
+```
+</div>
