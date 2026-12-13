@@ -1,5 +1,5 @@
 ```{exercise, label = "chf-uniform"}
-Derive the characteristic function of $X \sim \mathrm{Uniform}(0, 1)$.
+Derive the CHF of $X \sim \mathrm{Uniform}(0, 1)$.
 
 Hint: What is $\frac{d}{dx}\left(\frac{e^{itx}}{it}\right)$?
 Note that differentiation with respect to a real variable $x$ is linear over complex-valued functions: $(f + ig)' = f' + ig'$.

@@ -1,5 +1,5 @@
 ```{exercise, label = "chf-bernoulli"}
-Derive the characteristic function of $X \sim \mathrm{Bernoulli}(p).$
+Derive the CHF of $X \sim \mathrm{Bernoulli}(p).$
 ```
 
 <div class="fold">

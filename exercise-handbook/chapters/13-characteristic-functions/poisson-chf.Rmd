@@ -1,10 +1,10 @@
 ```{exercise, label = "chf-poisson"}
-Derive the characteristic function of $X \sim \mathrm{Poisson}(\lambda).$
+Derive the CHF of $X \sim \mathrm{Poisson}(\lambda).$
 ```
 
 <div class="fold">
 ```{solution, echo = togs}
-Use the definition of a characteristic function, the expectation, and plug in the Poisson PMF:
+Use the definition of a CHF, the expectation, and plug in the Poisson PMF:
 \begin{align}
     \varphi_X(t) = \mathbb{E}\left[e^{itX}\right] = \sum_{k=0}^\infty P_X(k)e^{itk} = \sum_{k=0}^\infty \frac{\lambda^k e^{-\lambda}}{k!}e^{itk} = e^{-\lambda}\sum_{k=0}^\infty \frac{\lambda^k e^{itk}}{k!}.
 \end{align}
