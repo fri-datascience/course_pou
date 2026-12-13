@@ -28,3 +28,8 @@ The students are expected to acquire the following knowledge:
 
 ```{r, child = "chapters/13-characteristic-functions/exp-gamma-mgf-sum.Rmd"}
 ```
+
+## Building blocks for limit theorems
+
+```{r, child = "chapters/13-characteristic-functions/chf-normal-clt.Rmd"}
+```
