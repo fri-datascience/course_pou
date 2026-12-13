@@ -1,0 +1,34 @@
+```{exercise, label = "chf-uniform"}
+Derive the characteristic function of $X \sim \mathrm{Uniform}(0, 1)$.
+
+Hint: What is $\frac{d}{dx}\left(\frac{e^{itx}}{it}\right)$?
+Note that differentiation with respect to a real variable $x$ is linear over complex-valued functions: $(f + ig)' = f' + ig'$.
+```
+
+<div class="fold">
+```{solution, echo = togs}
+Start with the definition:
+\begin{align}
+    \varphi_X(t) = \mathbb{E}\left[e^{itX}\right] = \int_{0}^1 1 \cdot e^{itx} \, dx.
+\end{align}
+
+For $t = 0$, this evaluates immediately to $\varphi_X(0) = \int_0^1 1 \, dx = 1$.
+
+For $t \neq 0$, use the hint to find the antiderivative (using $i^2 = -1$, so $-1/i = i$):
+\begin{align}
+    \frac{d}{dx}\left(\frac{e^{itx}}{it}\right) 
+    = \frac{d}{dx} \left( \frac{\cos(tx) + i\sin(tx)}{it} \right) 
+    = \frac{-t\sin(tx) + it\cos(tx)}{it} 
+    = \cos(tx) + i \sin(tx) 
+    = e^{itx}.
+\end{align}
+
+Evaluating the definite integral from $0$ to $1$ and noting that $\cos(0) = 1$ and $\sin(0) = 0$:
+\begin{align}
+    \int_{0}^1 e^{itx} \, dx 
+    = \left[ \frac{\cos(tx) + i\sin(tx)}{it} \right]_0^1 
+    = \frac{\cos(t) + i\sin(t) - \cos(0) - i\sin(0)}{it} 
+    = \frac{e^{it} - 1}{it}.
+\end{align}
+```
+</div>

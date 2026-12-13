@@ -27,6 +27,9 @@ Throughout, $M_X(t) = E[e^{tX}]$, and $\text{Gamma}(\alpha, \beta)$ has density 
 ```{r, child = "chapters/13-characteristic-functions/poisson-chf.Rmd"}
 ```
 
+```{r, child = "chapters/13-characteristic-functions/uniform-chf.Rmd"}
+```
+
 ## Sums of independent random variables
 
 ```{r, child = "chapters/13-characteristic-functions/exp-gamma-mgf-sum.Rmd"}
