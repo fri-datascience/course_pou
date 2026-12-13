@@ -1,6 +1,6 @@
-# Moment-generating functions {#mgf}
+# Characteristic functions {#chf}
 
-This chapter deals with practical applications of moment-generating functions (MGFs).
+This chapter deals with practical applications of characteristic functions (CHFs).
 
 The students are expected to acquire the following knowledge:
 
@@ -19,7 +19,15 @@ The students are expected to acquire the following knowledge:
 
 Throughout, $M_X(t) = E[e^{tX}]$, and $\text{Gamma}(\alpha, \beta)$ has density $\frac{\beta^\alpha}{\Gamma(\alpha)} x^{\alpha - 1} e^{-\beta x}$ for $x > 0$.
 
+## Deriving characteristic functions
+
+```{r, child = "chapters/13-characteristic-functions/bernoulli-chf.Rmd"}
+```
+
+```{r, child = "chapters/13-characteristic-functions/poisson-chf.Rmd"}
+```
+
 ## Sums of independent random variables
 
-```{r, child = "chapters/13-moment-generating-functions/exp-gamma-mgf-sum.Rmd"}
+```{r, child = "chapters/13-characteristic-functions/exp-gamma-mgf-sum.Rmd"}
 ```
