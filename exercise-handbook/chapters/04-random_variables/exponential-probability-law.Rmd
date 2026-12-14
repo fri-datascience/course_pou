@@ -1,0 +1,46 @@
+```{exercise, name = "Exponential probability law", label = exp-prob-law}
+Let $((0, 1), B_{(0, 1)}, \lambda)$ be a probability space with the Lebesgue measure.
+Let $(\mathbb{R}, B_\mathbb{R})$ be a measurable space.
+The two spaces are connected via a random variable $X:(0,1) \rightarrow \mathbb{R}$.
+The random variable $X$ induces a probability law $P_X$ on $(\mathbb{R}, B_{\mathbb{R}}, P_X)$.
+
+a. For $X(\omega) = -\log(1-\omega)/\theta$, show that $P_X$ defines an exponential distribution with parameter $\theta$.
+b. What is the probability law for $X(\omega) = -\log(\omega)/\theta$?
+c. What is the probability law for $X(\omega) = -\log(m(\omega))/\theta$ where $m(\omega) = \omega + \frac{1}{2} \mod 1$?
+```
+
+<div class="fold">
+```{solution, echo = togs2}
+a. We first identify the pre-image of half-lines:
+\begin{align}
+    X^{-1}((-\infty, x]) &= \{\omega | X(\omega) \in (-\infty, x]\} \\
+    &= \{\omega | -\log(1-\omega)/\theta \in (-\infty, x]\} \\
+    &= \{\omega | -\log(1-\omega)/\theta \leq x\} \\
+    &= \{\omega | \omega \leq 1 - \exp(-\theta x) \} \\
+    &= (0, 1-\exp(-\theta x)].
+\end{align}
+Therefore the CDF is:
+\begin{align}
+    F_X(x) &= \lambda(X^{-1}((-\infty, x])) \\
+    &= \lambda((0, 1-\exp(-\theta x)]) \\
+    &= 1-\exp(-\theta x).
+\end{align}
+This is the CDF of the exponential distribution.
+
+b. The pre-image of half-lines is:
+\begin{align}
+    X^{-1}((-\infty, x]) &= \{\omega | X(\omega) \in (-\infty, x]\} \\
+    &= \{\omega | -\log(\omega)/\theta \in (-\infty, x]\} \\
+    &= \{\omega | -\log(\omega)/\theta \leq x\} \\
+    &= \{\omega | \omega > 1 - \exp(-\theta x) \} \\
+    &= (\exp(-\theta x), 1).
+\end{align}
+Therefore the CDF is:
+\begin{align}
+    F_X(x) &= \lambda(X^{-1}((-\infty, x])) \\
+    &= \lambda((\exp(-\theta x), 1]) \\
+    &= 1-\exp(-\theta x).
+\end{align}
+This is again the CDF of the exponential distribution. However, notice that the random variables itself are different.
+```
+</div>
