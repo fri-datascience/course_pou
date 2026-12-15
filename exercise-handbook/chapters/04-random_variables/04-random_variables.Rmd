@@ -101,8 +101,8 @@ This also gives the CDF $F_X(x) = P_X((-\infty, x])$, which lets us identify the
 
 Remark:
 In general, the measurable function $X$ is a map from $\Omega_1$ to $\Omega_2$.
-We only use the phrase ``Random variable'' when $\Omega_2 = \mathbb{R}$.
-In general, we may refer to $X$ as a ``Random element'' (e.g., random vector, random matrix, random graph).
+We only use the phrase "random variable" when $\Omega_2 = \mathbb{R}$.
+In general, we may refer to $X$ as a "random element" (e.g., random vector, random matrix, random graph).
 
 ```{r, child = "chapters/04-random_variables/exponential-probability-law.Rmd"}
 ```
