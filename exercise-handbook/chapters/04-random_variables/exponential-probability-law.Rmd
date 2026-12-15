@@ -1,0 +1,73 @@
+```{exercise, name = "Exponential probability law", label = exp-prob-law}
+
+Let $S_1, S_2$ be as defined above.
+
+a. For $X(\omega) = -\log(1-\omega)/\theta$, show that $P_X$ defines an exponential distribution with parameter $\theta$.
+b. What is the probability law for $X(\omega) = -\log(\omega)/\theta$?
+c. What is the probability law for $X(\omega) = -\log((\omega + \frac{1}{2}) \bmod 1)/\theta$?
+```
+
+<div class="fold">
+```{solution, echo = togs2}
+a. Since $X(\omega) > 0$ for all $\omega$, the pre-image of $(-\infty, x]$ is empty for $x < 0$, so $F_X(x) = 0$ there. For $x \geq 0$, we identify the pre-image of half-lines:
+\begin{align}
+    X^{-1}((-\infty, x]) &= \{\omega \mid X(\omega) \in (-\infty, x]\} \\
+    &= \{\omega \mid -\log(1-\omega)/\theta \in (-\infty, x]\} \\
+    &= \{\omega \mid -\log(1-\omega)/\theta \leq x\} \\
+    &= \{\omega \mid \omega \leq 1 - \exp(-\theta x) \} \\
+    &= (0, 1-\exp(-\theta x)].
+\end{align}
+Therefore the CDF is:
+\begin{align}
+    F_X(x) &= \lambda(X^{-1}((-\infty, x])) \\
+    &= \lambda((0, 1-\exp(-\theta x)]) \\
+    &= 1-\exp(-\theta x).
+\end{align}
+This is the CDF of the exponential distribution.
+
+b. As in (a), $F_X(x) = 0$ for $x < 0$. For $x \geq 0$, the pre-image of half-lines is:
+\begin{align}
+    X^{-1}((-\infty, x]) &= \{\omega \mid X(\omega) \in (-\infty, x]\} \\
+    &= \{\omega \mid -\log(\omega)/\theta \in (-\infty, x]\} \\
+    &= \{\omega \mid -\log(\omega)/\theta \leq x\} \\
+    &= \{\omega \mid \omega \geq \exp(-\theta x) \} \\
+    &= [\exp(-\theta x), 1).
+\end{align}
+Therefore the CDF is:
+\begin{align}
+    F_X(x) &= \lambda(X^{-1}((-\infty, x])) \\
+    &= \lambda([\exp(-\theta x), 1)) \\
+    &= 1-\exp(-\theta x).
+\end{align}
+This is again the CDF of the exponential distribution. However, notice that the random variables themselves are different.
+
+c. Let $U(\omega) = (\omega + \frac{1}{2}) \bmod 1$, so that $X = -\log(U)/\theta$. Explicitly,
+\begin{align}
+    U(\omega) = \begin{cases}
+        \omega + \frac{1}{2}, & \omega \in (0, \frac{1}{2}), \\
+        0, & \omega = \frac{1}{2}, \\
+        \omega - \frac{1}{2}, & \omega \in (\frac{1}{2}, 1).
+    \end{cases}
+\end{align}
+At $\omega = \frac{1}{2}$ we get $\log(0)$, so $X$ is not real-valued there.
+Since $\lambda(\{\frac{1}{2}\}) = 0$, we may set $X(\frac{1}{2})$ to any real value (e.g., $0$) without changing $P_X$, and we ignore this point below.
+As in (a), $F_X(x) = 0$ for $x < 0$. For $x \geq 0$, let $t = \exp(-\theta x) \in (0, 1]$. As in (b),
+\begin{align}
+    X^{-1}((-\infty, x]) = \{\omega \mid U(\omega) \geq t\}.
+\end{align}
+We split the pre-image according to the two branches of $U$:
+- On $(0, \frac{1}{2})$: $\omega + \frac{1}{2} \geq t \iff \omega \geq t - \frac{1}{2}$.
+- On $(\frac{1}{2}, 1)$: $\omega - \frac{1}{2} \geq t \iff \omega \geq t + \frac{1}{2}$.
+If $t \geq \frac{1}{2}$ (i.e., $x \leq \log(2)/\theta$), the second condition cannot hold for $\omega < 1$, so
+\begin{align}
+    F_X(x) = \lambda\left(\left[t - \tfrac{1}{2}, \tfrac{1}{2}\right)\right) = 1 - t.
+\end{align}
+If $t < \frac{1}{2}$ (i.e., $x > \log(2)/\theta$), the first condition holds on all of $(0, \frac{1}{2})$, so
+\begin{align}
+    F_X(x) = \lambda\left(\left(0, \tfrac{1}{2}\right) \cup \left[t + \tfrac{1}{2}, 1\right)\right) = \tfrac{1}{2} + \tfrac{1}{2} - t = 1 - t.
+\end{align}
+In both cases $F_X(x) = 1 - \exp(-\theta x)$, so $X$ is again exponential with parameter $\theta$.
+This is because $U$ is uniform on $(0, 1)$: shifting by $\frac{1}{2}$ modulo $1$ preserves the Lebesgue measure.
+Then $X$ is the transformation from (b) applied to $U$.
+```
+</div>

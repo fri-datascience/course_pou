@@ -1,0 +1,42 @@
+```{exercise, name = "Uniform probability law", label = uniform-prob-law}
+
+Let $S_1, S_2$ be as defined above.
+
+a. For $X(\omega) = a + (b - a)\omega$ with $a < b$, show that $P_X$ defines a uniform distribution on $(a, b)$.
+b. What is the probability law for $X(\omega) = 1 - \omega$?
+```
+
+<div class="fold">
+```{solution, echo = togs2}
+a. Since $X$ maps $(0, 1)$ onto $(a, b)$, the pre-image of $(-\infty, x]$ is empty for $x < a$ and all of $(0, 1)$ for $x \geq b$, so $F_X(x) = 0$ and $F_X(x) = 1$ there, respectively. For $a \leq x < b$, we identify the pre-image of half-lines:
+\begin{align}
+    X^{-1}((-\infty, x]) &= \{\omega \mid X(\omega) \in (-\infty, x]\} \\
+    &= \{\omega \mid a + (b - a)\omega \leq x\} \\
+    &= \left\{\omega \,\middle|\, \omega \leq \frac{x - a}{b - a}\right\} \\
+    &= \left(0, \frac{x - a}{b - a}\right].
+\end{align}
+Therefore the CDF is:
+\begin{align}
+    F_X(x) &= \lambda(X^{-1}((-\infty, x])) \\
+    &= \lambda\left(\left(0, \frac{x - a}{b - a}\right]\right) \\
+    &= \frac{x - a}{b - a}.
+\end{align}
+This is the CDF of the uniform distribution on $(a, b)$.
+
+b. Since $X$ maps $(0, 1)$ onto $(0, 1)$, we have $F_X(x) = 0$ for $x < 0$ and $F_X(x) = 1$ for $x \geq 1$. For $0 \leq x < 1$, the pre-image of half-lines is:
+\begin{align}
+    X^{-1}((-\infty, x]) &= \{\omega \mid X(\omega) \in (-\infty, x]\} \\
+    &= \{\omega \mid 1 - \omega \leq x\} \\
+    &= \{\omega \mid \omega \geq 1 - x\} \\
+    &= [1 - x, 1).
+\end{align}
+Therefore the CDF is:
+\begin{align}
+    F_X(x) &= \lambda(X^{-1}((-\infty, x])) \\
+    &= \lambda([1 - x, 1)) \\
+    &= x.
+\end{align}
+This is the CDF of the uniform distribution on $(0, 1)$, the same law as that of the identity map $X(\omega) = \omega$.
+However, the two random variables agree only at $\omega = \frac{1}{2}$.
+```
+</div>
