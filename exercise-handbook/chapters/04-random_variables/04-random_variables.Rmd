@@ -90,7 +90,7 @@ The students are expected to acquire the following knowledge:
 Let $S_1 = ((0, 1), B_{(0, 1)}, \lambda)$ be a probability space with the Lebesgue measure.
 Let $S_2 = (\mathbb{R}, B_\mathbb{R})$ be a measurable space.
 The two spaces are connected via a random variable $X:(0,1) \rightarrow \mathbb{R}$.
-The random variable $X$ induces a probability law $P_X$ on $(\mathbb{R}, B_{\mathbb{R}}, P_X)$.
+The random variable $X$ induces a probability law $P_X$ on $(\mathbb{R}, B_{\mathbb{R}})$, making $(\mathbb{R}, B_{\mathbb{R}}, P_X)$ a probability space.
 
 How?
 
@@ -105,4 +105,7 @@ We only use the phrase "random variable" when $\Omega_2 = \mathbb{R}$.
 In general, we may refer to $X$ as a "random element" (e.g., random vector, random matrix, random graph).
 
 ```{r, child = "chapters/04-random_variables/exponential-probability-law.Rmd"}
+```
+
+```{r, child = "chapters/04-random_variables/uniform-probability-law.Rmd"}
 ```
