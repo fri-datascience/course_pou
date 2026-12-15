@@ -87,12 +87,14 @@ The students are expected to acquire the following knowledge:
 
 ## Deriving probability laws
 
-Let $((0, 1), B_{(0, 1)}, \lambda)$ be a probability space with the Lebesgue measure.
-Let $(\mathbb{R}, B_\mathbb{R})$ be a measurable space.
+Let $S_1 = ((0, 1), B_{(0, 1)}, \lambda)$ be a probability space with the Lebesgue measure.
+Let $S_2 = (\mathbb{R}, B_\mathbb{R})$ be a measurable space.
 The two spaces are connected via a random variable $X:(0,1) \rightarrow \mathbb{R}$.
 The random variable $X$ induces a probability law $P_X$ on $(\mathbb{R}, B_{\mathbb{R}}, P_X)$.
+
 How?
-1. $P_X$ is the pushforward of $\lambda$, defined as $P_X(B) = \lambda(X^{-1}(B))$ for any Borel set $B \in B_\mathbb{R}$. Recall the pre-image definition $X^{-1}(B) = \{\omega | X(\omega) \in B\}$.
+
+1. $P_X$ is the pushforward of $\lambda$, defined as $P_X(B) = \lambda(X^{-1}(B))$ for any Borel set $B \in B_\mathbb{R}$. Recall the pre-image definition $X^{-1}(B) = \{\omega \mid X(\omega) \in B\}$.
 2. Compute the pushforward of half-lines: $P_X((-\infty, x]) = \lambda(X^{-1}((-\infty, x]))$. This extends to all Borel sets (not just half-lines) by the Dynkin $\lambda$-$\pi$ uniqueness theorem.
 
 This also gives the CDF $F_X(x) = P_X((-\infty, x])$, which lets us identify the distribution.
@@ -101,3 +103,6 @@ Remark:
 In general, the measurable function $X$ is a map from $\Omega_1$ to $\Omega_2$.
 We only use the phrase ``Random variable'' when $\Omega_2 = \mathbb{R}$.
 In general, we may refer to $X$ as a ``Random element'' (e.g., random vector, random matrix, random graph).
+
+```{r, child = "chapters/04-random_variables/exponential-probability-law.Rmd"}
+```
