@@ -1,0 +1,53 @@
+```{exercise, name = "Comparing two web pages"}
+An online shop wants to know whether a new version of its web page leads to more purchases.
+It shows the old page A to $n$ visitors and the new page B to $n$ other visitors.
+Each visitor makes a purchase with probability $p_A \in (0, 1)$ on page A and $p_B \in (0, 1)$ on page B, and all visitors act independently.
+Let $\hat{p}_A$ and $\hat{p}_B$ be the observed proportions of visitors who made a purchase.
+The shop wants to compare the two pages using the ratio $p_B / p_A$, which is larger than $1$ if page B is better. It estimates the ratio with $\hat{p}_B / \hat{p}_A$.
+It is easier to work with the logarithm, because it turns the ratio into a difference: $\log(\hat{p}_B / \hat{p}_A) = \log \hat{p}_B - \log \hat{p}_A$.
+
+a. Consider a single page with purchase probability $p$ and observed proportion $\hat{p}$. Show that
+    $$\sqrt{n} (\log \hat{p} - \log p) \xrightarrow{D} N\left(0, \frac{1 - p}{p}\right).$$
+
+b. Find the limiting distribution of
+    $$\sqrt{n} \left(\log \frac{\hat{p}_B}{\hat{p}_A} - \log \frac{p_B}{p_A}\right).$$
+
+If a page has no purchases, we set $\log 0 = 0$ and read $\log(\hat{p}_B / \hat{p}_A)$ as $\log \hat{p}_B - \log \hat{p}_A$. This does not affect the limits, because the probability of no purchases, $(1 - p)^n$, tends to $0$.
+
+Hint: use the delta method for a and characteristic functions for b.
+```
+<div class="fold">
+```{solution, echo = togs}
+
+We use the delta method. It needs two inputs: (1) an estimator $T_n$ of $\theta$ with a known limit $\sqrt{n} (T_n - \theta) \xrightarrow{D} W$ and (2) a function $g$ that is differentiable at $\theta$. It then gives
+$$\sqrt{n} (g(T_n) - g(\theta)) \xrightarrow{D} g'(\theta) W.$$
+The idea is that $T_n$ is close to $\theta$ for large $n$, and near $\theta$ the function $g$ is almost a straight line with slope $g'(\theta)$. The errors of $T_n$ are therefore multiplied by $g'(\theta)$.
+
+a. Firstly, we find the limit for $T_n = \hat{p}$ and $\theta = p$. The proportion $\hat{p}$ is the average of $n$ iid $\mathrm{Bernoulli}(p)$ variables (purchase or no purchase), which have mean $p$ and variance $p(1 - p)$. By the central limit theorem,
+    $$\sqrt{n} (\hat{p} - p) \xrightarrow{D} W, \quad W \sim N(0, p(1 - p)).$$
+    Secondly, we choose $g(x) = \log x$, which is differentiable at $p > 0$ with $g'(p) = 1/p$.
+
+    By the delta method,
+    $$\sqrt{n} (\log \hat{p} - \log p) \xrightarrow{D} \frac{1}{p} W.$$
+    Multiplying a normal variable by $1/p$ multiplies its variance by $1/p^2$, so the limit is normal with mean $0$ and variance
+    $$\frac{1}{p^2} \cdot p(1 - p) = \frac{1 - p}{p}.$$
+
+b. We write the expression as a difference of two terms, one for each page:
+    $$\sqrt{n} \left(\log \frac{\hat{p}_B}{\hat{p}_A} - \log \frac{p_B}{p_A}\right) = \underbrace{\sqrt{n} (\log \hat{p}_B - \log p_B)}_{U_n} - \underbrace{\sqrt{n} (\log \hat{p}_A - \log p_A)}_{V_n}.$$
+    By a, $U_n \xrightarrow{D} N(0, v_B)$ and $V_n \xrightarrow{D} N(0, v_A)$, where $v_A = \frac{1 - p_A}{p_A}$ and $v_B = \frac{1 - p_B}{p_B}$.
+
+    In general, we cannot subtract limits in distribution, because they do not tell us how $U_n$ and $V_n$ depend on each other. Here, $U_n$ and $V_n$ are independent, because they are computed from different visitors. This lets us work with characteristic functions, where the difference becomes a product (using $\varphi_{-V_n}(t) = E[e^{-itV_n}] = \varphi_{V_n}(-t)$):
+    $$\varphi_{U_n - V_n}(t) = \varphi_{U_n}(t) \, \varphi_{V_n}(-t).$$
+    
+    Lévy's continuity theorem connects states that $X_n \xrightarrow{D} X$ if and only if $\varphi_{X_n}(t) \to \varphi_X(t)$ for every $t \in \mathbb{R}$. We first use it from left to right for $U_n$ and $V_n$, and then from right to left for $U_n - V_n$.
+
+    Firstly, we know the limits of $U_n$ and $V_n$ in distribution, so their characteristic functions converge. The characteristic function of $N(0, v)$ is $e^{-v t^2 / 2}$, so for every $t$
+    $$\varphi_{U_n}(t) \to e^{-v_B t^2 / 2} \quad \text{and} \quad \varphi_{V_n}(-t) \to e^{-v_A (-t)^2 / 2} = e^{-v_A t^2 / 2}.$$
+    For a fixed $t$, these are limits of ordinary (complex) numbers, so the limit of the product is the product of the limits:
+    $$\varphi_{U_n - V_n}(t) = \varphi_{U_n}(t) \, \varphi_{V_n}(-t) \to e^{-(v_A + v_B) t^2 / 2}.$$
+
+    Secondly, this limit is the characteristic function of $N(0, v_A + v_B)$, and the convergence holds for every $t$. By Lévy's theorem, $U_n - V_n$ converges to this distribution, i.e.,
+    $$\sqrt{n} \left(\log \frac{\hat{p}_B}{\hat{p}_A} - \log \frac{p_B}{p_A}\right) \xrightarrow{D} N\left(0, \frac{1 - p_A}{p_A} + \frac{1 - p_B}{p_B}\right).$$
+    The variances add up, even though we subtract the two terms. The shop can use this result to build a confidence interval for $\log(p_B / p_A)$, with $p_A$ and $p_B$ in the variance replaced by their estimates. If the interval lies above $0$, this is evidence that page B is better.
+```
+</div>
