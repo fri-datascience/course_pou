@@ -1,0 +1,61 @@
+```{exercise, favorable-bet, name = "A favorable bet"}
+An investor is offered a risky fund.
+Each year, the money in the fund either grows by 50% or shrinks by 40%, each with probability $1/2$, independently of other years.
+The advertisement says: "On average, your money grows by 5% per year!"
+The investor starts with wealth $W_0 = 1$ and keeps everything in the fund. Let $W_n$ be the wealth after $n$ years.
+
+a. Show that the advertisement is correct in the sense that $E[W_n] = 1.05^n$.
+
+b. Show that nevertheless $W_n \xrightarrow{a.s.} 0$.
+
+c. Explain how a and b can both be true. What would the weak law of large numbers tell us about $W_n$, and what does the strong law add for the investor?
+
+d. The investor now puts only a fraction $f \in [0, 1]$ of their wealth into the fund each year and keeps the rest in cash. For which $f$ does $W_n \xrightarrow{a.s.} \infty$? Which $f$ gives the fastest long-term growth?
+
+Hint: the laws of large numbers are about sums, but $W_n$ is a product.
+```
+<div class="fold">
+```{solution, echo = togs}
+
+We use the strong law of large numbers. It needs two inputs: (1) a sum of iid variables and (2) a finite mean.
+Let $R_j$ be the growth factor in year $j$, so $R_j$ is $1.5$ or $0.6$ with probability $1/2$ each, and $W_n = R_1 R_2 \cdots R_n$.
+This is a product, so we take logarithms in b and d to obtain a sum.
+
+a. We have $E[R_j] = \frac{1}{2}(1.5 + 0.6) = 1.05$. The $R_j$ are independent, so the expectation of the product is the product of expectations: $E[W_n] = 1.05^n$.
+
+b. Firstly, $\log W_n = \sum_{j=1}^n \log R_j$ is a sum of iid variables.
+    Secondly, their mean is finite:
+    $$E[\log R_1] = \tfrac{1}{2} (\log 1.5 + \log 0.6) = \tfrac{1}{2} \log 0.9.$$
+    By the strong law, $\frac{1}{n} \log W_n \xrightarrow{a.s.} \frac{1}{2} \log 0.9$.
+
+    Fix a history $\omega$ for which this convergence holds, and let $c = \frac{1}{2} \log 0.9 < 0$ be the limit. Then
+    $$\log W_n(\omega) = n \cdot \underbrace{\tfrac{1}{n} \log W_n(\omega)}_{\to \, c \, < \, 0} \to -\infty,$$
+    so $W_n(\omega) = e^{\log W_n(\omega)} \to 0$.
+    Such histories have probability 1, so $W_n \xrightarrow{a.s.} 0$.
+
+c. The expectation averages over all histories. A few extremely lucky ones have enormous wealth and pull the average up, but they become rarer and rarer. For example, $E[W_{100}] \approx 131.5$, but $W_{100} > 1$ requires at least 56 good years out of 100, which has probability of only about $0.14$. A typical investor loses money.
+
+    Jensen's inequality explains the gap. Since $\log$ is concave and $R_1$ is not constant,
+    $$E[\log R_1] < \log E[R_1].$$
+    The left-hand side is the long-term growth rate of one investor ($\approx -0.053$), and the right-hand side is the growth rate of the expected wealth ($\log 1.05 \approx 0.049$). With any randomness, the first is always smaller.
+
+    The weak law gives $W_n \xrightarrow{P} 0$. 
+    In any single distant year, the investor is thus probably almost broke. It does not rule out that their wealth recovers again and again.
+    The strong law is about the whole history. Hence with probability 1, there is a year after which the wealth stays below $1$ (or any other positive level) forever.
+
+d. The growth factor is now $1 + 0.5f$ or $1 - 0.4f$. As in b, the strong law gives $\frac{1}{n} \log W_n \xrightarrow{a.s.} g(f)$ with
+    $$g(f) = \tfrac{1}{2} \log\big((1 + 0.5f)(1 - 0.4f)\big) = \tfrac{1}{2} \log(1 + 0.1f - 0.2f^2).$$
+    If $g(f) > 0$, then $\log W_n \xrightarrow{a.s.} \infty$ and so $W_n \xrightarrow{a.s.} \infty$. This happens when $0.1f - 0.2f^2 > 0$, i.e., $0 < f < 1/2$.
+    For $f > 1/2$, $g(f) < 0$ and $W_n \xrightarrow{a.s.} 0$. For $f = 0$, $W_n = 1$ for all $n$. 
+    For $f = 1/2$, $g(f) = 0$, so the strong law does not tell us where $W_n$ goes. 
+    Here a good and a bad year cancel exactly ($1.25 \cdot 0.8 = 1$), so $\log W_n$ is a symmetric random walk. 
+    It is known to return to $0$ infinitely often almost surely, so $W_n$ does not tend to $\infty$.
+
+    The growth is fastest where $0.1f - 0.2f^2$ is largest, which is at $f = 1/4$. The long-term growth rate is then $g(1/4) = \frac{1}{2} \log 1.0125 \approx 0.006$ per year.
+
+Further reading: choosing $f$ to maximize the long-term growth rate $E[\log(\text{growth factor})]$ is known as the *Kelly criterion* (J. L. Kelly, 1956), and $f = 1/4$ is the Kelly fraction for this bet.
+It is a special case of maximizing *expected utility*.
+Instead of the expected wealth $E[W_n]$, we maximize $E[u(W_n)]$ for a utility function $u$ that describes how much the wealth is worth to us. The Kelly criterion corresponds to $u(w) = \log w$, while $u(w) = w$ leads to investing everything ($f = 1$), as the advertisement suggests.
+
+```
+</div>

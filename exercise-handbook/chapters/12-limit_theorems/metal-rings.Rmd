@@ -1,0 +1,45 @@
+```{exercise, name = "Metal rings"}
+A machine produces metal rings with a target outer diameter and a target inner diameter.
+For each ring $j$, we record the deviation $X_j$ of its outer diameter from the target and the deviation $Y_j$ of its inner diameter from the target, both in $\mu m$.
+For example, $X_j = 1$ and $Y_j = -2$ mean that the outer diameter is $1 \, \mu m$ too large and the inner diameter is $2 \, \mu m$ too small.
+
+From experience, we know that when the machine is set up correctly, both deviations have mean $0$ and standard deviation $2$.
+Their correlation is $0.8$, so a ring that is too large on the outside is usually also too large on the inside.
+Different rings are independent and identically distributed. We do not know the exact distribution of the deviations.
+
+Every morning, an engineer measures $n = 100$ rings and computes the average deviations $\bar{X}_n$ and $\bar{Y}_n$.
+Even a correctly set up machine does not give averages of exactly $0$, so the engineer measures how unusual they are with the single number
+$$T_n = n \begin{pmatrix} \bar{X}_n & \bar{Y}_n \end{pmatrix} \Sigma^{-1} \begin{pmatrix} \bar{X}_n \\ \bar{Y}_n \end{pmatrix},$$
+where $\Sigma$ is the covariance matrix of $(X_j, Y_j)^T$. The machine is stopped if $T_n$ is too large.
+
+The engineer accepts stopping a correctly set up machine on about 5% of mornings. This morning, the averages are $\bar{X}_n = 0.3$ and $\bar{Y}_n = -0.3$. Should the machine be stopped?
+
+Hint: if $G \sim N(0, \Sigma)$ is a two-dimensional normal vector and $\Sigma$ is invertible, then $G^T \Sigma^{-1} G \sim \chi^2_2$. The CDF of $\chi^2_2$ is $1 - e^{-x/2}$ for $x \geq 0$.
+```
+<div class="fold">
+```{solution, echo = togs}
+
+We need to know which values of $T_n$ are usual for a correctly set up machine. We first use the multivariate central limit theorem to approximate the distribution of the averages. This gives us the distribution of $T_n$ and a threshold, with which we compare this morning's value.
+
+The multivariate central limit theorem needs iid vectors, their mean, and their covariance matrix. The vectors $(X_j, Y_j)^T$ are iid because different rings are iid. For a correctly set up machine, their mean is $(0, 0)^T$. The variances are $2^2 = 4$ and the covariance is $0.8 \cdot 2 \cdot 2 = 3.2$. Hence
+$$\sqrt{n} \begin{pmatrix} \bar{X}_n \\ \bar{Y}_n \end{pmatrix} \xrightarrow{D} G \sim N(0, \Sigma), \quad \Sigma = \begin{pmatrix} 4 & 3.2 \\ 3.2 & 4 \end{pmatrix}.$$
+The theorem does not require the exact distribution of the deviations, which we do not know.
+
+We obtain $T_n$ by applying the continuous function $v \mapsto v^T \Sigma^{-1} v$ to the vector on the left. By the continuous mapping theorem and the hint,
+$$T_n \xrightarrow{D} G^T \Sigma^{-1} G \sim \chi^2_2.$$
+
+We stop the machine if $T_n > x$, and we choose $x$ so that this happens on about 5% of mornings when the machine is set up correctly. For large $n$, $P(T_n > x) \approx e^{-x/2}$. Setting this equal to $0.05$ gives
+$$x = -2 \log 0.05 \approx 5.99.$$
+
+To compute this morning's value, we need the inverse of the covariance matrix, which is
+$$\Sigma^{-1} = \frac{1}{4^2 - 3.2^2} \begin{pmatrix} 4 & -3.2 \\ -3.2 & 4 \end{pmatrix} = \frac{1}{5.76} \begin{pmatrix} 4 & -3.2 \\ -3.2 & 4 \end{pmatrix}.$$
+Therefore
+$$T_n = \frac{100}{5.76} \left(4 \cdot 0.3^2 - 2 \cdot 3.2 \cdot 0.3 \cdot (-0.3) + 4 \cdot (-0.3)^2\right) = \frac{100 \cdot 1.296}{5.76} = 22.5.$$
+This is far above $5.99$, so the machine should be stopped. A correctly set up machine gives such a large value with probability of only about $e^{-22.5/2} \approx 0.00001$.
+
+We would miss this problem if we checked each average separately. Each average has standard deviation $2 / \sqrt{100} = 0.2$, so $0.3$ and $-0.3$ are only $1.5$ standard deviations from $0$, and neither looks suspicious on its own.
+However, the two deviations usually have the same sign, and this morning the averages have opposite signs. If both averages were $0.3$, we would get $T_n = 2.5$ and let the machine run.
+We can only see this from the joint distribution of the averages, which is what the multivariate central limit theorem gives us.
+
+```
+</div>

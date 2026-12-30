@@ -1,0 +1,56 @@
+```{exercise, name = "Average file size"}
+A cloud provider plans its storage using the average size of uploaded files.
+Most files are small, but a few are enormous.
+We model the file sizes $X_1, X_2, \dots$ (in MB) as iid with $P(X_j > x) = x^{-\theta}$ for $x \geq 1$, where $\theta > 0$.
+Let $\bar{X}_n$ be the average size of the first $n$ files.
+
+a. Let $\theta = 3/2$. Show that $E[X_1] = 3$ and $Var[X_1] = \infty$. Does $\bar{X}_n$ converge in probability? Can we show this by applying Chebyshev's inequality to $\bar{X}_n$?
+
+b. Let $\theta = 1/2$. Show that $P(\bar{X}_n > M) \to 1$ for every $M > 0$. Which assumption of the weak law of large numbers fails? What does this mean for the provider?
+
+c. The provider wants to estimate $\theta$ from the observed file sizes. Show that $\log X_j \sim \mathrm{Exponential}(\theta)$, where $\theta$ is the rate. Use this to find an estimator $\hat{\theta}_n$ with $\hat{\theta}_n \xrightarrow{P} \theta$ for every $\theta > 0$.
+
+Hint: for b, note that $\bar{X}_n > M$ whenever a single file is larger than $nM$.
+```
+<div class="fold">
+```{solution, echo = togs}
+
+We use the weak law of large numbers. It needs two inputs: (1) iid variables and (2) a finite mean $E[|X_1|] < \infty$. It does not need a finite variance.
+The file sizes are iid by assumption, so in each part we check the mean.
+For $x \geq 1$, the CDF is $1 - x^{-\theta}$, so the density is $\theta x^{-\theta - 1}$.
+
+a. The mean is finite:
+    $$E[X_1] = \int_1^\infty x \cdot \tfrac{3}{2} x^{-5/2} dx = \tfrac{3}{2} \int_1^\infty x^{-3/2} dx = \tfrac{3}{2} \cdot 2 = 3.$$
+    By the weak law, $\bar{X}_n \xrightarrow{P} 3$.
+
+    The second moment is $E[X_1^2] = \frac{3}{2} \int_1^\infty x^{-1/2} dx = \infty$, so $Var[X_1] = \infty$.
+    Chebyshev's inequality applied to $\bar{X}_n$ gives $P(|\bar{X}_n - 3| > \epsilon) \leq \frac{Var[X_1]}{n \epsilon^2}$, which proves convergence when the variance is finite, but here the right-hand side is infinite for every $n$ and tells us nothing.
+    The weak law still applies, because it only needs a finite mean.
+
+b. The mean is infinite: $E[X_1] = \frac{1}{2} \int_1^\infty x^{-1/2} dx = \infty$. The second input fails, so the weak law does not apply. We argue directly.
+
+    All file sizes are positive, so if one file is larger than $nM$, then $\bar{X}_n > M$. For $n$ large enough that $nM \geq 1$, independence gives
+
+    \begin{align}
+        P(\bar{X}_n \leq M) &\leq P(X_1 \leq nM, \dots, X_n \leq nM) \\ 
+        &= \left(1 - \frac{1}{\sqrt{nM}}\right)^n \\
+        &\leq e^{-n / \sqrt{nM}} = e^{-\sqrt{n / M}} \to 0,
+    \end{align}
+    where we used $1 - p \leq e^{-p}$ (to prove, try $p=0$ and $p=1$ in the inequality). Hence $P(\bar{X}_n > M) \to 1$.
+
+    The average exceeds any fixed bound as more files arrive. The provider cannot plan with an "average file size", and collecting more data does not help.
+
+c. For $t \geq 0$, $P(\log X_j > t) = P(X_j > e^t) = e^{-\theta t}$, so $\log X_j \sim \mathrm{Exponential}(\theta)$.
+
+    We apply the weak law to $\log X_j$ instead of $X_j$. These variables are iid and their mean $E[\log X_1] = 1 / \theta$ is finite for every $\theta > 0$, so
+    $$\frac{1}{n} \sum_{j=1}^n \log X_j \xrightarrow{P} \frac{1}{\theta}.$$
+    We have a limit for the average of the logarithms, but we want a limit for its reciprocal.
+    The continuous mapping theorem lets us pass from one to the other, i.e., if $Y_n \xrightarrow{P} c$ and $g$ is continuous at $c$, then $g(Y_n) \xrightarrow{P} g(c)$.
+    The idea is that $Y_n$ is close to $c$ with high probability, and continuity ensures that $g(Y_n)$ is then close to $g(c)$.
+
+    Here, $Y_n = \frac{1}{n} \sum_{j=1}^n \log X_j$, $c = 1 / \theta$, and $g(x) = 1/x$, which is continuous at $1 / \theta > 0$. Hence
+    $$\hat{\theta}_n = g(Y_n) = \frac{n}{\sum_{j=1}^n \log X_j} \xrightarrow{P} g(1 / \theta) = \theta.$$
+    This also works for $\theta = 1/2$, where the average file size itself does not converge.
+
+```
+</div>

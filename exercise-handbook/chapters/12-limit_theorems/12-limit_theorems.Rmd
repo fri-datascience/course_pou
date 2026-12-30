@@ -8,10 +8,30 @@ The students are expected to acquire the following knowledge:
 
 - Monte Carlo integration convergence.
 - Difference between weak and strong law of large numbers.
+- Using the weak law of large numbers as a shortcut to prove convergence in probability.
+- Using the strong law of large numbers as a shortcut to prove almost sure convergence.
 
 
 ```{r, child = "chapters/12-limit_theorems/monte-carlo-convergence.Rmd"}
 ```
 
 ```{r, child = "chapters/12-limit_theorems/geometric-alternating-series.Rmd"}
+```
+
+```{r, child = "chapters/12-limit_theorems/borel-cantelli.Rmd"}
+```
+
+```{r, child = "chapters/12-limit_theorems/average-file-size.Rmd"}
+```
+
+```{r, child = "chapters/12-limit_theorems/favorable-bet.Rmd"}
+```
+
+```{r, child = "chapters/12-limit_theorems/insurance-portfolio.Rmd"}
+```
+
+```{r, child = "chapters/12-limit_theorems/ab-test.Rmd"}
+```
+
+```{r, child = "chapters/12-limit_theorems/metal-rings.Rmd"}
 ```
