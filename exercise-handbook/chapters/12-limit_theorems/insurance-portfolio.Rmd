@@ -1,0 +1,57 @@
+```{exercise, name = "Insurance premium"}
+An insurance company has $n$ customers.
+During the year, each customer makes a claim with probability $p \in (0, 1)$, independently of the others.
+The size of a claim has mean $m > 0$ and variance $s^2$, and does not depend on whether other customers make claims.
+Each customer pays the same premium $c$ at the start of the year.
+The company wants to set $c$ so that it is unlikely to pay out more than it collects.
+
+Let $X_j$ be the amount paid to customer $j$ and $S_n = \sum_{j=1}^n X_j$. We model $X_j = I_j Y_j$, where $I_j \sim \mathrm{Bernoulli}(p)$ indicates a claim, $Y_j$ is its size, and all $I_j$ and $Y_j$ are independent, with the $Y_j$ identically distributed.
+
+a. Find $\mu = E[X_j]$ and $\sigma^2 = Var[X_j]$ in terms of $p$, $m$, and $s$.
+
+b. Fix a small $\delta \in (0, 1)$. Find a premium $c_n$ such that $P(S_n > n c_n) \to \delta$ as $n \to \infty$. How does the number of customers affect the premium?
+
+c. Now let the premium $c$ be fixed. Find the limit of $P(S_n > nc)$ as $n \to \infty$ for $c > \mu$, $c < \mu$, and $c = \mu$. For which of these cases is the weak law of large numbers enough?
+```
+<div class="fold">
+```{solution, echo = togs}
+
+We use the central limit theorem. It needs two inputs: (1) iid variables and (2) their mean $\mu$ and finite variance $\sigma^2 > 0$. It then gives
+$$Z_n = \frac{S_n - n \mu}{\sigma \sqrt{n}} \xrightarrow{D} Z \sim N(0, 1).$$
+The $X_j$ are iid by assumption, and we find $\mu$ and $\sigma^2$ in a.
+In b, c, and d, we rewrite the event of interest in terms of $Z_n$.
+We write $z_q$ for the $q$-quantile of $N(0, 1)$, i.e., $\Phi(z_q) = q$.
+
+a. By independence of $I_j$ and $Y_j$, $\mu = E[I_j] E[Y_j] = pm$.
+    Since $I_j^2 = I_j$, we have $E[X_j^2] = E[I_j] E[Y_j^2] = p (s^2 + m^2)$. Hence
+    $$\sigma^2 = p(s^2 + m^2) - p^2 m^2 = p s^2 + p(1 - p) m^2.$$
+    The first term comes from the random claim size, and the second from the random occurrence of a claim.
+
+b. We subtract $n \mu$ and divide by $\sigma \sqrt{n}$ on both sides of the inequality:
+    $$P(S_n > n c_n) = P\left(Z_n > \frac{\sqrt{n} (c_n - \mu)}{\sigma}\right).$$
+    We want this to tend to $\delta = P(Z > z_{1 - \delta})$, so we choose $c_n$ such that the right-hand side of the inequality equals $z_{1 - \delta}$:
+    $$c_n = \mu + z_{1 - \delta} \frac{\sigma}{\sqrt{n}}.$$
+    The premium is the expected cost $\mu$ plus a safety loading. The loading decreases as $1 / \sqrt{n}$, so four times as many customers halve it. This is why insurance works better with many customers.
+
+c. The company loses money if the average cost exceeds the premium, so $P(S_n > nc) = P(\bar{X}_n > c)$.
+    By the weak law, $\bar{X}_n$ is close to $\mu$ with high probability, so we compare $c$ with $\mu$.
+
+    If $c > \mu$, a loss requires $\bar{X}_n$ to miss $\mu$ by more than the gap $c - \mu > 0$.
+    The event $\bar{X}_n - \mu > c - \mu$ is contained in $|\bar{X}_n - \mu| > c - \mu$, which also includes missing $\mu$ from below, so its probability is at most as large. Using the WLLN:
+    $$P(\bar{X}_n > c) \leq P(|\bar{X}_n - \mu| > c - \mu) \to 0.$$
+
+    If $c < \mu$, avoiding a loss requires $\bar{X}_n$ to miss $\mu$ by at least the gap $\mu - c > 0$. Hence, by the WLLN:
+    $$P(\bar{X}_n \leq c) \leq P(|\bar{X}_n - \mu| \geq \mu - c) \to 0,$$
+    so $P(\bar{X}_n > c) \to 1$.
+
+    If $c = \mu$, there is no gap. The weak law tells us that $\bar{X}_n$ is close to $\mu$, but not on which side, so we use the central limit theorem. We first write the event in terms of $Z_n$ by subtracting $\mu$ and multiplying by $\sqrt{n} / \sigma > 0$ on both sides:
+    $$P(\bar{X}_n > c) = P\left(Z_n > \frac{\sqrt{n} (c - \mu)}{\sigma}\right) = P(Z_n > 0),$$
+    where the last step uses $c = \mu$. By the central limit theorem, $P(Z_n \leq z) \to \Phi(z)$ for every $z$. Taking $z = 0$,
+    $$P(\bar{X}_n > c) = 1 - P(Z_n \leq 0) \to 1 - \Phi(0) = \tfrac{1}{2}.$$
+
+    The company's capital is then a random walk, since each year adds a random change with mean $0$. 
+    It is known that such a walk almost surely falls below any level, so the company eventually goes bankrupt, no matter how much capital it starts with.
+    Compare this with the investor in Exercise \@ref(exr:favourable-bet) with $f = 1/2$. There, the *logarithm* of the wealth is a random walk with mean-zero steps. The wealth stays positive, because the investor only bets a fraction of it, but it almost surely gets arbitrarily close to $0$ at some point.
+    Both need a positive mean step for long-term growth: $c > \mu$ for the company and $0 < f < 1/2$ for the investor.
+```
+</div>

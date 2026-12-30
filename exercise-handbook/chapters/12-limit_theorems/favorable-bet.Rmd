@@ -1,4 +1,4 @@
-```{exercise, name = "A favourable bet"}
+```{exercise, favorable-bet, name = "A favorable bet"}
 An investor is offered a risky fund.
 Each year, the money in the fund either grows by 50% or shrinks by 40%, each with probability $1/2$, independently of other years.
 The advertisement says: "On average, your money grows by 5% per year!"
