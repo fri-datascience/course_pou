@@ -44,6 +44,8 @@ c. Firstly, $A_n$ occurs iff $U_1 \leq 0.05/n$.
     Instead, we argue directly.
     If $U_1(\omega) > 0$, an alarm at time $n$ requires $n \leq 0.05/U_1(\omega)$, which holds for finitely many $n$. Since $P(U_1 > 0) = 1$, there are almost surely finitely many alarms.
 
+Note: we say "almost surely" because there are histories without infinitely many alarms, e.g., $U_n(\omega) = (1 + \alpha)/2$ for all $n$, but the set of all such histories has probability 0.
+
 ---
 
 **Lemma.** A set $I$ of positive integers is infinite iff for every $N$ there exists $n \geq N$ with $n \in I$.
