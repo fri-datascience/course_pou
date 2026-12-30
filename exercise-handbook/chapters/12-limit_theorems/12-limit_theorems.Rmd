@@ -22,3 +22,6 @@ The students are expected to acquire the following knowledge:
 
 ```{r, child = "chapters/12-limit_theorems/average-file-size.Rmd"}
 ```
+
+```{r, child = "chapters/12-limit_theorems/favourable-bet.Rmd"}
+```
