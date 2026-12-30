@@ -26,3 +26,6 @@ The students are expected to acquire the following knowledge:
 ## Practical
 ```{r, child = "chapters/10-concentration_inequalities/jagannathan-sample-mean-bound.Rmd"}
 ```
+
+```{r child = "chapters/10-concentration_inequalities/sensor-readings.Rmd"}
+```

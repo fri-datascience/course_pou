@@ -1,0 +1,30 @@
+```{exercise, name = "Sensor readings"}
+A hospital is calibrating a new temperature sensor for a vaccine fridge.
+During calibration, the fridge is kept at a constant but unknown temperature $\mu$ (in $^\circ C$).
+A single reading is too noisy to be useful, so the technician averages $n$ readings and wants to know how many are enough.
+
+The readings are $X_j = \mu + \varepsilon_j$ with $\mathrm{E}[\varepsilon_j] = 0$ and $\mathrm{Var}[\varepsilon_j] = 4$.
+The average $\bar{X}_n$ should be within half a degree of $\mu$ with high probability: $P(|\bar{X}_n - \mu| > 0.5) \leq 0.05$.
+
+a. Let the $\varepsilon_j$ be independent. Find a sufficient $n$.
+
+b. Readings taken in quick succession are correlated. Let $\mathrm{Cov}[\varepsilon_i, \varepsilon_j] = 4 \cdot 0.8^{|i - j|}$. Show that $\mathrm{Var}[\bar{X}_n] \leq 36 / n$. Conclude that $\bar{X}_n \xrightarrow{P} \mu$ and find a sufficient $n$.
+
+Hint: use Chebyshev's inequality for a and b.
+```
+<div class="fold">
+```{solution, echo = togs}
+
+We use Chebyshev's inequality. It needs two inputs: (1) the mean and (2) the variance of $\bar{X}_n$.
+In a and b, $\mathrm{E}[\bar{X}_n] = \mu$ by linearity, so
+$$P(|\bar{X}_n - \mu| > 0.5) \leq \frac{\mathrm{Var}[\bar{X}_n]}{0.5^2} = 4 \, \mathrm{Var}[\bar{X}_n].$$
+It remains to find the variance. We need $\mathrm{Var}[\bar{X}_n] \leq 0.05 / 4 = 0.0125$.
+
+a. By independence, $\mathrm{Var}[\bar{X}_n] = 4/n$. This is at most $0.0125$ for $n \geq 320$.
+
+b. The variance now includes covariances. For each $i$, every distance $m = |i - j| \geq 1$ occurs for at most two values of $j$, so
+    $$\mathrm{Var}[\bar{X}_n] = \frac{4}{n^2} \sum_{i=1}^n \sum_{j=1}^n 0.8^{|i - j|} \leq \frac{4}{n^2} \sum_{i=1}^n \Big(1 + 2 \sum_{m=1}^\infty 0.8^m\Big) = \frac{4}{n^2} \cdot 9n = \frac{36}{n}.$$
+    Chebyshev's inequality with any $\epsilon > 0$ in place of $0.5$ gives $P(|\bar{X}_n - \mu| > \epsilon) \leq \frac{36}{n \epsilon^2} \to 0$, so $\bar{X}_n \xrightarrow{P} \mu$.
+    The variance is at most $0.0125$ for $n \geq 2880$.
+```
+</div>
