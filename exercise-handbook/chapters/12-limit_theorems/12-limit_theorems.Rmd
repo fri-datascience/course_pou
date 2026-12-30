@@ -15,3 +15,6 @@ The students are expected to acquire the following knowledge:
 
 ```{r, child = "chapters/12-limit_theorems/geometric-alternating-series.Rmd"}
 ```
+
+```{r, child = "chapters/12-limit_theorems/borel-cantelli.Rmd"}
+```
