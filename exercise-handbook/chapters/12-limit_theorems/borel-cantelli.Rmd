@@ -1,0 +1,59 @@
+```{exercise, name = "Monitoring system"}
+We have a monitoring system for a machine.
+The system runs one statistical test each minute, testing whether the machine has a fault or not.
+At time $n$, the system computes a p-value $U_n$ and raises an alarm if it falls below a threshold, i.e., $U_n \leq \alpha_n$ with $\alpha_n \in (0, 1)$.
+The p-values $U_n$ are independent across all $n$.
+Suppose that the machine never has a fault, so that $U_n \sim \mathrm{Uniform}(0, 1)$ and every alarm is a false alarm.
+
+a. Let $\alpha_n = \alpha$ be constant. Show that the number of alarms is almost surely infinite.
+
+b. Let $\alpha_n = 0.05 / n^2$. Show that the number of alarms is almost surely finite. Is independence needed?
+
+c. Due to a bug, the system reuses the first p-value at every time step, so an alarm is raised at time $n$ if $U_1 \leq \alpha_n$. Let $\alpha_n = 0.05 / n$. Show that the alarm probabilities sum to infinity, but the number of alarms is almost surely finite.
+
+Hint: start by expressing "infinitely many alarms" as $\limsup_{n \to \infty} A_n$ for suitable events $A_n$, then try to use the Borel-Cantelli lemmas.
+```
+<div class="fold">
+```{solution, echo = togs}
+
+We use the Borel-Cantelli lemmas. They need three inputs: (1) events $A_n$ such that $\limsup_n A_n$ is the event we care about, (2) whether $\sum_n P(A_n)$ converges, and (3) for the second lemma, independence of the $A_n$.
+We define the events of interest similarly for points a, b, and c.
+
+Let $A_n$ be the event of an alarm at time $n$.
+Fix one complete history $\omega$ of the system. The alarm times form a set of positive integers $I(\omega) = \{n \mid \omega \in A_n\}$.
+We introduce a lemma: a set $I$ of positive integers is infinite iff for every $N$ there exists $n \geq N$ with $n \in I$ (proof below).
+Let $B_N = \bigcup_{n=N}^\infty A_n$. By the definition of union, $\omega \in B_N$ iff there exists $n \geq N$ with $\omega \in A_n$, i.e., with $n \in I(\omega)$.
+By the definition of intersection, $\omega \in \bigcap_{N=1}^\infty B_N$ iff $\omega \in B_N$ for every $N$.
+Combining these with the lemma,
+$$
+I(\omega) \text{ is infinite} \iff \omega \in \bigcap_{N=1}^\infty \bigcup_{n=N}^\infty A_n \iff \omega \in \limsup_{n \to \infty} A_n.
+$$
+
+a. Firstly, $A_n$ occurs iff $U_n \leq \alpha$.
+    Secondly, $P(A_n) = P(U_n \leq \alpha) = \alpha > 0$, so $\sum_{n=1}^\infty P(A_n) = \infty$.
+    Thirdly, the $U_n$ are independent, hence so are the $A_n$.
+    By the second Borel-Cantelli lemma, $P(\limsup_n A_n) = 1$, so there are almost surely infinitely many alarms.
+
+b. Firstly, $A_n$ occurs iff $U_n \leq 0.05/n^2$.
+    Secondly, $P(A_n) = 0.05/n^2$, so $\sum_{n=1}^\infty P(A_n) = 0.05 \sum_{n=1}^\infty 1/n^2 < \infty$.
+    By the first Borel-Cantelli lemma, $P(\limsup_n A_n) = 0$, so there are almost surely finitely many alarms. The first lemma does not need independence.
+
+c. Firstly, $A_n$ occurs iff $U_1 \leq 0.05/n$.
+    Secondly, $P(A_n) = 0.05/n$, so $\sum_{n=1}^\infty P(A_n) = 0.05 \sum_{n=1}^\infty 1/n = \infty$ and the first lemma does not apply.
+    Thirdly, the $A_n$ all depend on the same $U_1$, so they are not independent and the second lemma does not apply either.
+    Instead, we argue directly.
+    If $U_1(\omega) > 0$, an alarm at time $n$ requires $n \leq 0.05/U_1(\omega)$, which holds for finitely many $n$. Since $P(U_1 > 0) = 1$, there are almost surely finitely many alarms.
+
+Note: we say "almost surely" because there are histories without infinitely many alarms, e.g., $U_n(\omega) = (1 + \alpha)/2$ for all $n$, but the set of all such histories has probability 0.
+
+---
+
+**Lemma.** A set $I$ of positive integers is infinite iff for every $N$ there exists $n \geq N$ with $n \in I$.
+
+*Proof.* We show the equivalent statement: $I$ is finite iff there exists $N$ such that no $n \geq N$ is in $I$.
+
+($\Rightarrow$) Let $I$ be finite. If $I$ is empty, take $N = 1$. Otherwise $I$ has a largest element, and we take $N = \max I + 1$. In both cases, no $n \geq N$ is in $I$.
+
+($\Leftarrow$) Suppose that no $n \geq N$ is in $I$. Then $I \subseteq \{1, \dots, N - 1\}$, so $I$ has at most $N - 1$ elements and is finite. $\square$
+```
+</div>
